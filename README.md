@@ -1,6 +1,7 @@
 # wa-format
 
 <p>
+  <a href="https://github.com/intisor/wa-format/actions/workflows/test.yml"><img alt="tests" src="https://github.com/intisor/wa-format/actions/workflows/test.yml/badge.svg"></a>
   <img alt="platform" src="https://img.shields.io/badge/JavaScript-ESM-f7df1e?style=flat-square&labelColor=111">
   <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-2ea44f?style=flat-square">
   <img alt="tests" src="https://img.shields.io/badge/tests-26_passing-2ea44f?style=flat-square">
