@@ -1,0 +1,27 @@
+{
+  "name": "wa-format",
+  "version": "0.1.0",
+  "description": "Markdown -> WhatsApp formatting, deterministically. No deps.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "whatsapp",
+    "markdown",
+    "format",
+    "llm",
+    "baileys"
+  ],
+  "license": "MIT"
+}

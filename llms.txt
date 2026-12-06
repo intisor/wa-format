@@ -1,0 +1,73 @@
+# wa-format
+
+> Markdown → WhatsApp text. Pure functions, zero dependencies, 2 KB.
+
+Canonical machine-readable spec for this package. Read this before generating code that
+touches it. Package: `wa-format` (npm). Entry: `src/index.js` (ESM, no build step).
+
+## Install and import
+
+```js
+import { format, strip, lineCount } from 'wa-format';
+```
+
+Node >= 18. Also runs in browsers, Deno, Bun and edge runtimes. No default export needed.
+
+## API
+
+```ts
+format(text: string): string      // markdown -> WhatsApp dialect
+strip(text: string): string       // remove every marker, for SMS / push previews
+lineCount(text: string): number   // rendered line count after format()
+```
+
+All three return `''` for `null`, `undefined`, `''` or a non-string argument. Never throw.
+
+## What WhatsApp actually supports
+
+Inline: `*bold*`, `_italic_`, `~strike~`, ` ```mono``` `.
+
+Not supported, and the reason this package exists: `**bold**` renders literal asterisks;
+`# Heading` renders a literal hash; `[label](url)` renders as raw markdown with no clickable
+link; a line starting `* ` collides with the bold parser.
+
+## Transformations, in order
+
+1. `\r\n` → `\n`
+2. unwrap a fence around the whole message (```` ```markdown … ``` ````)
+3. `* item` / `- item` / `+ item` → `• item` (before bold, or bold eats the marker)
+4. `1)` → `1.`
+5. `# … ######` → `*heading*`
+6. images before links: `![alt](url)` → `url`
+7. `[label](url)` → `label (url)`, or the bare URL when the label is the URL
+8. `***x***` / `___x___` → `*_x_*`
+9. `**x**` / `__x__` → `*x*`; `~~x~~` → `~x~`
+10. `---` → `───────────────`
+11. collapse 3+ newlines to 2, trim
+
+## Invariants
+
+- **Pure.** No clock, no network, no randomness. Same input, same output.
+- **Idempotent.** `format(format(x)) === format(x)`.
+- **Intraword-safe.** `snake_case_name` is not italicised.
+- **Order-dependent.** Bullets run before bold; images before links. Swapping them
+  reintroduces the bugs the test suite pins.
+
+## Gotchas an LLM usually gets wrong
+
+- Do **not** re-escape `*` characters that are already WhatsApp bold — the bold rule only
+  matches `**…**` and `__…__`, so single asterisks survive.
+- Do **not** wrap the result in a code fence when showing it to a user; the whole point is
+  that the text is pasted into a chat box as-is.
+- `strip()` is not `format()` then strip — it removes markers without converting them first.
+- Character classes: `[*-+]` is the range `*`–`+` and excludes `-`. Use `[-*+]`.
+
+## Test
+
+```bash
+npm test   # node --test, 26 assertions, no install step
+```
+
+## License
+
+MIT © 2026 Abdulawwal Intisor
