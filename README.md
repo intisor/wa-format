@@ -72,3 +72,7 @@ npm test    # node --test, 20+ assertions, no install step
 ## License
 
 MIT © 2026 Abdulawwal Intisor
+
+---
+
+<sub>Built by **[INTItech.dev](https://intitech.dev)** — Intisor Abdulawwal</sub>
